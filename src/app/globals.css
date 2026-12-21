@@ -1,0 +1,119 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-background: var(--bg);
+  --color-foreground: var(--fg);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-border: var(--border-color);
+  --color-forest: var(--forest);
+  --color-forest-deep: var(--forest-deep);
+  --color-teal: var(--teal);
+  --color-teal-hover: var(--teal-hover);
+  --color-gold: var(--gold);
+  --color-gold-soft: var(--gold-soft);
+  --color-muted: var(--muted);
+
+  --font-sans: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-playfair), Georgia, serif;
+  --font-arabic: var(--font-cairo), system-ui, sans-serif;
+}
+
+:root {
+  --bg: #fbf9f5;
+  --fg: #162b2a;
+  --surface: #ffffff;
+  --surface-muted: #f2ede4;
+  --border-color: #e4ddd1;
+  --forest: #0c4f4d;
+  --forest-deep: #073634;
+  --teal: #177f7c;
+  --teal-hover: #116663;
+  --gold: #a97c30;
+  --gold-bright: #c99e52;
+  --gold-soft: #f6efe0;
+  --muted: #4b6160;
+}
+
+html.dark {
+  --bg: #071918;
+  --fg: #ecf5f4;
+  --surface: #0d2625;
+  --surface-muted: #133230;
+  --border-color: #1f4543;
+  --forest: #9ad4d0;
+  --forest-deep: #051211;
+  --teal: #24a39f;
+  --teal-hover: #1d8a86;
+  --gold: #d4aa60;
+  --gold-bright: #e0ba74;
+  --gold-soft: #262115;
+  --muted: #9eb9b7;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html[dir="rtl"] body {
+  font-family: var(--font-cairo), var(--font-jakarta), system-ui, sans-serif;
+}
+
+html[dir="rtl"] .font-display {
+  font-family: var(--font-cairo), system-ui, sans-serif;
+}
+
+.font-display {
+  font-family: var(--font-playfair), Georgia, serif;
+}
+
+/* Smooth focus rings for accessibility */
+:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 2px;
+}
+
+/* Hide scrollbars nicely on pill rows */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Subtle dot pattern for dark sections */
+.clinic-hero-gradient {
+  background-image:
+    radial-gradient(circle at 12% 18%, rgba(23, 127, 124, 0.08), transparent 42%),
+    radial-gradient(circle at 88% 14%, rgba(169, 124, 48, 0.09), transparent 38%);
+}
+
+html.dark .clinic-hero-gradient {
+  background-image:
+    radial-gradient(circle at 12% 18%, rgba(36, 163, 159, 0.14), transparent 42%),
+    radial-gradient(circle at 88% 14%, rgba(212, 170, 96, 0.1), transparent 38%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
